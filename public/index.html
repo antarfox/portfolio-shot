@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Shot — Capture workspace</title>
+  <link rel="stylesheet" href="/vendor/tokens.css">
+  <link rel="stylesheet" href="/vendor/components.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="u-app">
+<div class="u-shell shot-shell">
+  <header class="u-header">
+    <div class="u-brand"><span class="u-brand-mark" aria-hidden="true">▣</span>Portfolio Shot</div>
+    <span class="u-status u-status--ready">Local only</span>
+  </header>
+  <div class="intro-grid u-grid">
+    <section class="u-col-3 intro-setup u-bento-card">
+      <span class="u-meta">01 / Input</span>
+      <h1 class="u-heading">Capture setup</h1>
+    </section>
+    <section class="u-col-9 intro-output u-bento-card">
+      <div>
+        <span class="u-meta">02 / Output</span>
+        <h2 class="u-heading">Capture preview</h2>
+      </div>
+      <button class="u-button" id="download" disabled>Download kit <span aria-hidden="true">↓</span></button>
+    </section>
+  </div>
+  <main class="u-grid shot-grid">
+    <aside class="u-col-3 controls">
+      <form id="capture-form">
+        <section class="control-section u-bento-card">
+          <div class="u-section-header"><span class="u-label"><span class="u-index">01.1</span>Source</span><span class="u-meta">Public URL</span></div>
+          <div class="u-field">
+            <label class="u-label" for="url">Website address</label>
+            <input class="u-control" id="url" type="url" placeholder="https://example.com" spellcheck="false" required>
+          </div>
+        </section>
+        <section class="control-section u-bento-card">
+          <div class="u-section-header"><span class="u-label"><span class="u-index">01.2</span>Details</span><span class="u-meta">Optional</span></div>
+          <div class="u-field">
+            <label class="u-label" for="project-label">Project label</label>
+            <input class="u-control" id="project-label" type="text" maxlength="120" placeholder="Name your capture" autocomplete="off">
+          </div>
+          <div class="u-field">
+            <label class="u-label" for="credit">Credit / GitHub username</label>
+            <input class="u-control" id="credit" type="text" maxlength="120" placeholder="Leave blank for anonymity" autocomplete="off">
+            <p class="u-help">Only included in the downloaded manifest.</p>
+          </div>
+        </section>
+        <section class="control-section u-bento-card">
+          <div class="u-section-header"><span class="u-label"><span class="u-index">01.3</span>Device set</span></div>
+          <table class="u-spec device-spec">
+            <tbody>
+              <tr><th scope="row">Desktop</th><td>1440 × 960</td></tr>
+              <tr><th scope="row">Mobile</th><td>390 × 844</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="control-section u-bento-card">
+          <div class="u-section-header"><span class="u-label"><span class="u-index">01.4</span>Rendering</span></div>
+          <div class="control-grid">
+            <div class="u-field"><label class="u-label" for="scale">Resolution</label><span class="u-select"><select class="u-control" id="scale"><option value="1">1× Standard</option><option value="2">2× High DPI</option></select></span></div>
+            <div class="u-field"><label class="u-label" for="settle">Settle delay</label><span class="u-select"><select class="u-control" id="settle"><option value="300">300 ms</option><option value="600" selected>600 ms</option><option value="1200">1.2 seconds</option><option value="2400">2.4 seconds</option></select></span></div>
+          </div>
+          <label class="u-check motion-check"><input id="motion" type="checkbox" checked><span>Prefer reduced motion<small class="u-help">Helps reveal content without transitions.</small></span></label>
+        </section>
+        <button type="submit" class="u-button u-button--primary u-button--block capture-button" id="capture">Capture both <span aria-hidden="true">↗</span></button>
+        <p class="u-help privacy-note">Local-first. No telemetry, API keys, LLM/Codex or screenshot uploads. The selected website and its public resources receive network requests.</p>
+      </form>
+    </aside>
+    <section class="u-col-9 workspace">
+      <div class="workspace-head u-bento-card">
+        <span class="u-meta">Full-page previews / 02 devices</span>
+        <div class="u-status status" id="status" role="status" aria-live="polite"><span id="status-text">Ready when you are.</span></div>
+      </div>
+      <div class="u-grid previews">
+        <article class="u-preview u-col-8 device desktop u-bento-card">
+          <div class="u-preview__head"><span class="u-label"><span class="u-index">02.1</span>Desktop</span><span class="u-meta" id="desktop-dim">1440 × 960</span></div>
+          <div class="u-preview__surface u-preview__surface--scroll canvas desktop-canvas" id="desktop-preview" tabindex="0" role="region" aria-label="Scrollable desktop screenshot preview">
+            <div class="u-empty empty"><div class="u-viewfinder u-viewfinder--desktop" aria-hidden="true"><i></i><i></i><i></i></div><span class="u-empty__label">Desktop full-page preview</span><p class="u-empty__description">Enter a public website URL and select Capture both. Scroll the screenshot after capture.</p></div>
+          </div>
+          <div class="u-preview__foot"><span class="u-meta">PNG / Full page</span><a class="file-link" id="desktop-file" hidden download="desktop.png">Download ↗</a></div>
+        </article>
+        <article class="u-preview u-col-4 device mobile u-bento-card">
+          <div class="u-preview__head"><span class="u-label"><span class="u-index">02.2</span>Mobile</span><span class="u-meta" id="mobile-dim">390 × 844</span></div>
+          <div class="u-preview__surface u-preview__surface--scroll canvas mobile-canvas" id="mobile-preview" tabindex="0" role="region" aria-label="Scrollable mobile screenshot preview">
+            <div class="u-empty empty"><div class="u-viewfinder u-viewfinder--mobile" aria-hidden="true"><i></i><i></i><i></i></div><span class="u-empty__label">Mobile full-page preview</span><p class="u-empty__description">The mobile screenshot appears here after capture. Scroll to inspect the full page.</p></div>
+          </div>
+          <div class="u-preview__foot"><span class="u-meta">PNG / Full page</span><a class="file-link" id="mobile-file" hidden download="mobile.png">Download ↗</a></div>
+        </article>
+      </div>
+      <div class="u-message u-message--warning warnings u-bento-card" id="warnings" hidden></div>
+      <div class="kit-card u-bento-card">
+      <div class="u-section-header kit-header">
+        <span class="u-label"><span class="u-index">03</span>Gallery kit</span>
+        <a id="cover-file" hidden download="cover.png">Cover PNG ↗</a>
+      </div>
+      <table class="u-spec kit-spec">
+        <tbody>
+          <tr><th scope="row">01 / Desktop</th><td>desktop.png</td></tr>
+          <tr><th scope="row">02 / Mobile</th><td>mobile.png</td></tr>
+          <tr><th scope="row">03 / Cover</th><td>cover.png</td></tr>
+          <tr><th scope="row">04 / Manifest</th><td>capture.json</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="review-note u-bento-card">
+        <span class="u-label"><span class="review-mark" aria-hidden="true"></span>Skill Scan reviewed</span>
+        <p class="u-help">Read-only first-party source review, not a security guarantee. See SECURITY-REVIEW.md in the project. Inspect each export before submission. Dynamic content, protected pages and unusual scroll behavior may require manual capture.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="u-footer"><span>Portfolio Shot / Local-first</span><span>Utility Design System · v0.1</span><span>Original by <a href="https://andreyantar.com/" rel="noreferrer">antarfox</a></span></footer>
+</div>
+</body>
+</html>

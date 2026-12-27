@@ -1,0 +1,26 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.log
+captures/
+exports/
+*.zip
+portfolio-kit/
+
+# Exclude local credentials, agent state and private test material.
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.claude/
+.codex/
+.agents/
+.cache/
+private/
+reports/
+targets/
+
+# Only the intentionally packaged public download is eligible for tracking.
+!site/downloads/portfolio-shot-skill.zip
