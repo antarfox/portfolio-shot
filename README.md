@@ -2,6 +2,12 @@
 
 **Agent Skill for creating portfolio-ready responsive website screenshots.** Make a complete desktop + mobile screenshot kit with Claude Code, Codex or Gemini CLI, using the bundled local renderer. No hosted screenshot API or login. The included web preview/editor is optional, for people who prefer a browser UI.
 
+![Desktop and mobile full-page PNGs of a fictional sample website](docs/preview.png)
+
+*Actual full-page screenshots of a synthetic responsive sample page, produced with the capture preparation routine.*
+
+[Project page](https://antarfox.github.io/portfolio-shot/)
+
 ## Use as an Agent Skill
 
 Copy the entire [`skills/portfolio-shot/`](skills/portfolio-shot/) folder (including `scripts/`) to your agent's project-level skills directory:
